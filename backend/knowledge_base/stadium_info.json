@@ -1,0 +1,64 @@
+{
+  "stadium": {
+    "name": "MetLife Stadium",
+    "city": "East Rutherford, New Jersey, USA",
+    "capacity": 82500,
+    "levels": ["Ground Level", "Level 1 (100s)", "Level 2 (200s Mezzanine)", "Level 3 (300s Upper)"],
+    "matches_hosted": ["Group Stage", "Round of 16", "Quarterfinal", "Semifinal", "Final"],
+    "address": "One MetLife Stadium Drive, East Rutherford, NJ 07073",
+    "transit": {
+      "train": "NJ Transit Meadowlands Rail Line from Secaucus Junction — runs every 10 min on matchday",
+      "bus": "NJ Transit Bus 160 from Port Authority Bus Terminal, NYC",
+      "shuttle": "Free FIFA Fan Shuttle from Times Square (runs 4 hrs before kickoff to 2 hrs after)",
+      "parking": "Lots A–K open 4 hours before kickoff, $60 prepaid online only"
+    }
+  },
+  "gates": [
+    {"id": "A", "name": "Gate A", "location": "North End", "level": "Ground Level", "accessible": true, "entry_type": "General Admission", "nearest_sections": "101-108", "notes": "Main entry for train arrivals. Widest gate, recommended for wheelchair users."},
+    {"id": "B", "name": "Gate B", "location": "Northeast Corner", "level": "Ground Level", "accessible": true, "entry_type": "General Admission", "nearest_sections": "109-116", "notes": "Closest to Lot B parking. Family check-in point nearby."},
+    {"id": "C", "name": "Gate C", "location": "East Side", "level": "Ground Level", "accessible": true, "entry_type": "General Admission", "nearest_sections": "117-124", "notes": "Near Food Court East. Accessible ramp available."},
+    {"id": "D", "name": "Gate D", "location": "Southeast Corner", "level": "Ground Level", "accessible": true, "entry_type": "General Admission", "nearest_sections": "125-132", "notes": "Closest to Lot D. Tends to be less crowded pre-match."},
+    {"id": "E", "name": "Gate E", "location": "South End", "level": "Ground Level", "accessible": true, "entry_type": "General Admission", "nearest_sections": "133-140", "notes": "VIP entrance adjacent. First aid station nearby."},
+    {"id": "F", "name": "Gate F", "location": "Southwest Corner", "level": "Ground Level", "accessible": false, "entry_type": "General Admission", "nearest_sections": "141-148", "notes": "Stairs only — not wheelchair accessible. Use Gate E or G instead."},
+    {"id": "G", "name": "Gate G", "location": "West Side", "level": "Ground Level", "accessible": true, "entry_type": "General Admission", "nearest_sections": "149-156", "notes": "Near Food Court West. Elevator access to all levels."},
+    {"id": "H", "name": "Gate H", "location": "Northwest Corner", "level": "Ground Level", "accessible": true, "entry_type": "VIP / Premium", "nearest_sections": "Club Suites, 201-208", "notes": "Premium ticket holders only. Lounge and concierge inside."}
+  ],
+  "food_courts": [
+    {"name": "Food Court East", "level": "Level 1", "location": "East Concourse near Section 120", "vendors": ["Burgers & Fries", "Pizza Stand", "Taco Bar", "Sushi Express", "Halal Kitchen", "Vegan Bites"], "hours": "Opens 2 hrs before kickoff", "accessible": true},
+    {"name": "Food Court West", "level": "Level 1", "location": "West Concourse near Section 150", "vendors": ["BBQ Pit", "Pasta Corner", "Asian Wok", "Kosher Deli", "Smoothie Bar", "Pretzel Haus"], "hours": "Opens 2 hrs before kickoff", "accessible": true},
+    {"name": "Food Court North", "level": "Level 2", "location": "North Mezzanine near Section 210", "vendors": ["Grill Station", "Salad Bar", "Ice Cream", "Coffee & Pastry"], "hours": "Opens 90 min before kickoff", "accessible": true},
+    {"name": "Food Court South", "level": "Level 2", "location": "South Mezzanine near Section 230", "vendors": ["Chicken Wings", "Nachos Grande", "Craft Beer Bar", "Fresh Juice"], "hours": "Opens 90 min before kickoff", "accessible": true}
+  ],
+  "restrooms": [
+    {"id": "R1", "location": "North Concourse, Level 1, near Section 104", "accessible": true, "family": true},
+    {"id": "R2", "location": "East Concourse, Level 1, near Section 118", "accessible": true, "family": false},
+    {"id": "R3", "location": "South Concourse, Level 1, near Section 136", "accessible": true, "family": true},
+    {"id": "R4", "location": "West Concourse, Level 1, near Section 152", "accessible": true, "family": false},
+    {"id": "R5", "location": "North Mezzanine, Level 2, near Section 208", "accessible": true, "family": false},
+    {"id": "R6", "location": "South Mezzanine, Level 2, near Section 228", "accessible": true, "family": true},
+    {"id": "R7", "location": "Upper Level 3, near Section 310", "accessible": false, "family": false},
+    {"id": "R8", "location": "Upper Level 3, near Section 340", "accessible": false, "family": false}
+  ],
+  "first_aid": [
+    {"name": "First Aid Station North", "location": "Level 1, behind Section 106", "hours": "All match hours", "services": "Basic medical, AED, wheelchair lending"},
+    {"name": "First Aid Station South", "location": "Level 1, behind Section 138", "hours": "All match hours", "services": "Basic medical, AED, oxygen"},
+    {"name": "First Aid Station Mezzanine", "location": "Level 2, near Section 220", "hours": "All match hours", "services": "Basic medical, AED"}
+  ],
+  "prayer_rooms": [
+    {"name": "Multi-Faith Prayer Room A", "location": "Level 2, Room 215A (behind Section 215)", "capacity": 30, "hours": "Opens 3 hrs before kickoff", "ablution_facility": true, "notes": "Prayer mats and Qibla direction provided. Quiet zone."},
+    {"name": "Multi-Faith Prayer Room B", "location": "Level 2, Room 235B (behind Section 235)", "capacity": 20, "hours": "Opens 3 hrs before kickoff", "ablution_facility": true, "notes": "Smaller, quieter room. Available for all faiths."}
+  ],
+  "family_zones": [
+    {"name": "FIFA Family Fan Zone", "location": "Gate Plaza North, outside Gate A", "features": ["Face painting", "Kids' football area", "Stroller parking", "Baby changing stations", "Nursing room"], "hours": "Opens 3 hrs before kickoff"}
+  ],
+  "lost_and_found": {
+    "location": "Guest Services, Level 1, near Gate A",
+    "hours": "During match and 2 hours after final whistle",
+    "contact": "Text FOUND to +1-555-FIFA-26"
+  },
+  "wifi": {
+    "network": "FIFA_FanConnect",
+    "password": "Free — no password required",
+    "notes": "Available throughout the stadium. Best signal on concourse level."
+  }
+}

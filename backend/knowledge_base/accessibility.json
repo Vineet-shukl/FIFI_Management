@@ -1,0 +1,64 @@
+{
+  "accessibility_overview": "MetLife Stadium is committed to providing an accessible experience for all fans. All Level 1 and Level 2 areas are wheelchair accessible. Level 3 has limited accessibility — use elevators E1-E4.",
+  "wheelchair_accessible_gates": ["A", "B", "C", "D", "E", "G", "H"],
+  "non_accessible_gates": [
+    {"gate": "F", "reason": "Stairs only", "alternative": "Use Gate E (100m south) or Gate G (120m north) instead"}
+  ],
+  "elevators": [
+    {"id": "E1", "location": "North End, near Gate A", "levels": "Ground to Level 3", "accessible": true, "notes": "Priority for wheelchair users and elderly. Attendant on duty."},
+    {"id": "E2", "location": "East Side, near Gate C", "levels": "Ground to Level 3", "accessible": true, "notes": "Closest elevator to Food Court East."},
+    {"id": "E3", "location": "South End, near Gate E", "levels": "Ground to Level 3", "accessible": true, "notes": "Near First Aid Station South."},
+    {"id": "E4", "location": "West Side, near Gate G", "levels": "Ground to Level 2", "accessible": true, "notes": "Does not reach Level 3. Use E1 or E3 for upper level."}
+  ],
+  "accessible_seating": {
+    "sections": ["104", "108", "118", "124", "136", "140", "152", "156", "210", "220", "230"],
+    "companion_seats": "Each wheelchair space has an adjacent companion seat at the same level.",
+    "sight_lines": "All accessible seats provide unobstructed sight lines per ADA requirements.",
+    "booking": "Book accessible seating through FIFA.com or call +1-555-ADA-FIFA."
+  },
+  "sensory_rooms": [
+    {
+      "name": "Sensory Room A",
+      "location": "Level 2, Room 212 (behind Section 212)",
+      "capacity": 8,
+      "hours": "Opens 2 hours before kickoff, available throughout match",
+      "features": ["Dimmable lighting", "Noise-canceling headphones available", "Weighted blankets", "Live match feed on TV", "Calm-down tools", "Trained staff present"],
+      "booking": "First-come first-served. Register at Guest Services Gate A."
+    },
+    {
+      "name": "Sensory Room B",
+      "location": "Level 2, Room 242 (behind Section 242)",
+      "capacity": 6,
+      "hours": "Opens 2 hours before kickoff",
+      "features": ["Dimmable lighting", "Noise-canceling headphones", "Fidget tools", "Match audio at low volume"],
+      "booking": "First-come first-served."
+    }
+  ],
+  "assisted_listening": {
+    "system": "FM-based assisted listening devices",
+    "pickup_locations": ["Guest Services Gate A", "Guest Services Gate E"],
+    "deposit": "Valid photo ID required as deposit. Returned after match.",
+    "compatible_sections": "All sections on all levels."
+  },
+  "service_animals": {
+    "policy": "Service animals are welcome in all areas of the stadium.",
+    "relief_areas": [
+      "Service Animal Relief Area North — outside Gate A, ground level",
+      "Service Animal Relief Area South — outside Gate E, ground level"
+    ],
+    "notes": "Emotional support animals are not permitted. Service animals must be harnessed or leashed."
+  },
+  "step_free_routes": [
+    {"from": "Gate A", "to": "Section 104", "distance_m": 120, "description": "Straight through North Concourse, flat path, no steps."},
+    {"from": "Gate A", "to": "Level 2 Section 210", "distance_m": 200, "description": "Enter Gate A → right 50m → Elevator E1 to Level 2 → left 80m to Section 210."},
+    {"from": "Gate C", "to": "Food Court East", "distance_m": 80, "description": "Enter Gate C → left 80m along East Concourse. Flat, wide path."},
+    {"from": "Gate E", "to": "Section 136", "distance_m": 90, "description": "Enter Gate E → straight through South Concourse 90m."},
+    {"from": "Gate G", "to": "Food Court West", "distance_m": 60, "description": "Enter Gate G → right 60m along West Concourse."},
+    {"from": "Gate A", "to": "Prayer Room A (215A)", "distance_m": 250, "description": "Gate A → Elevator E1 to Level 2 → right along North Mezzanine 150m to Room 215A."}
+  ],
+  "mobility_assistance": {
+    "wheelchair_lending": "Free wheelchairs available at First Aid Station North and South. First-come first-served.",
+    "golf_cart_transport": "Limited golf cart transport for fans with mobility challenges. Request at any Guest Services desk.",
+    "curb_cuts": "All external pathways and plazas have curb cuts and tactile paving."
+  }
+}

@@ -102,6 +102,9 @@ A single web platform with two faces:
 | Voice in/out | **Web Speech API** (browser) | $0 (client-side) |
 | Maps context (venue location, transit) | **Google Maps Embed API** | Embed API is free unlimited |
 
+
+**MVP simplification (90-min build):** the demo skips Cloud Run — the client calls the Gemini AI Studio key directly and simulates crowd data in-browser. Cloud Run/Firestore remain the target architecture post-hackathon. Build steps: `ANTIGRAVITY_BUILD_PROMPT.md`.
+
 **Key design choice:** all AI calls route through the free AI Studio Gemini key; crowd data is simulated server-side so no paid sensor/vision APIs are needed. Entire demo runs at **$0**.
 
 ### 5.1 RAG Flow

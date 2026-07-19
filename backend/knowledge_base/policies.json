@@ -1,0 +1,60 @@
+{
+  "bag_policy": {
+    "allowed": "Clear bags up to 12\" x 6\" x 12\", or small clutch purses up to 4.5\" x 6.5\"",
+    "not_allowed": "Backpacks, fanny packs larger than 4.5\" x 6.5\", camera bags, briefcases, luggage",
+    "bag_check": "Complimentary bag check available outside Gate A and Gate E for prohibited bags.",
+    "notes": "All bags are subject to search upon entry."
+  },
+  "prohibited_items": [
+    "Weapons of any kind",
+    "Outside food and beverages (except one sealed water bottle up to 500ml)",
+    "Glass bottles and cans",
+    "Drones or unmanned aircraft",
+    "Professional cameras (lens >6 inches)",
+    "Selfie sticks and tripods",
+    "Laser pointers",
+    "Fireworks, flares, smoke devices",
+    "Large umbrellas (small collapsible allowed)",
+    "Noisemakers (airhorns, vuvuzelas)",
+    "Banners larger than 2m x 1.5m",
+    "Political or offensive signage",
+    "Animals (except service animals)"
+  ],
+  "allowed_items": [
+    "Mobile phones and small personal electronics",
+    "One sealed water bottle (500ml max)",
+    "Small flags and scarves",
+    "Sunscreen (non-aerosol)",
+    "Binoculars",
+    "Seat cushions (single-width, no arms, no pockets)",
+    "Strollers (must be folded and stored at designated areas)",
+    "Medically necessary items (with documentation)"
+  ],
+  "re_entry_policy": "No re-entry permitted once you exit the stadium. Exception: medical emergencies with staff escort.",
+  "smoking_policy": "MetLife Stadium is a smoke-free facility. Smoking, vaping, and e-cigarettes are prohibited inside and within 50 feet of entrances.",
+  "weather_policy": {
+    "rain": "Matches continue in rain. Ponchos recommended — available for purchase at merchandise stands.",
+    "lightning": "If lightning detected within 8 miles, fans may be asked to shelter in concourse areas. PA announcements will guide.",
+    "extreme_heat": "Free water refill stations on every concourse level. Cooling stations with misting fans at Gate Plaza North and South."
+  },
+  "medical_emergencies": {
+    "instructions": "Alert nearest staff member or text HELP to +1-555-FIFA-26 with your section number.",
+    "aed_locations": "Every first aid station, and every 4th concourse section on Level 1.",
+    "ambulance_access": "Ambulance staging at Gate E (South End)."
+  },
+  "fan_code_of_conduct": [
+    "Respect all fans regardless of team supported, nationality, or background.",
+    "Sit in your assigned seat. Ticket and ID may be verified.",
+    "Follow staff and steward instructions at all times.",
+    "Report unruly or dangerous behavior to nearest steward or text SAFE to +1-555-FIFA-26.",
+    "Excessive alcohol consumption may result in ejection.",
+    "Pitch invasion results in arrest and lifetime ban."
+  ],
+  "matchday_schedule": {
+    "gates_open": "3 hours before kickoff",
+    "food_courts_open": "2 hours before kickoff (Level 1), 90 min before (Level 2)",
+    "entertainment_starts": "2 hours before kickoff (Fan Zones, DJ, activities)",
+    "teams_warmup": "45 minutes before kickoff",
+    "post_match": "Stadium closes 90 minutes after final whistle"
+  }
+}
