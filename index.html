@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StadiumPulse AI — World Cup 2026 Operations Copilot</title>
+<meta name="description" content="GenAI-powered stadium operations and fan experience platform for FIFA World Cup 2026." />
+<style>
+  :root {
+    --bg: #060913;
+    --bg2: #0b1226;
+    --pitch: #22c55e;
+    --accent: #38bdf8;
+    --accent2: #a855f7;
+    --gold: #fbbf24;
+    --red: #f87171;
+    --text: #e6edf7;
+    --muted: #8b98b8;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.09);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* ================= NAV ================= */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 5vw;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: rgba(6,9,19,0.6);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.1rem; letter-spacing:.3px; }
+  .logo-dot {
+    width:13px; height:13px; border-radius:50%; background: var(--pitch);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); }
+    70% { box-shadow: 0 0 0 12px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+  }
+  .nav-links { display:flex; align-items:center; gap:24px; font-size:.92rem; }
+  .nav-links a { color:var(--muted); text-decoration:none; transition:color .2s; padding:10px 2px; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-cta {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color:#fff !important; padding:10px 22px; border-radius:999px;
+    font-weight:600; transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(56,189,248,.35); }
+  .burger {
+    display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer;
+    padding:12px; min-width:44px; min-height:44px; justify-content:center; align-items:center;
+  }
+  .burger span { display:block; width:24px; height:2.5px; background:var(--text); border-radius:2px; transition:transform .3s, opacity .3s; }
+  .burger.open span:nth-child(1){ transform: translateY(7.5px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform: translateY(-7.5px) rotate(-45deg); }
+
+  /* ================= LIVE TICKER ================= */
+  .ticker {
+    position:fixed; top:64px; left:0; right:0; z-index:90;
+    background: rgba(11,18,38,.85); backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--border);
+    overflow:hidden; white-space:nowrap; font-size:.82rem; padding:7px 0;
+  }
+  .ticker-track { display:inline-block; animation: marquee 30s linear infinite; }
+  .ticker-track span { margin:0 26px; color:var(--muted); }
+  .ticker-track b.g { color:var(--pitch); } .ticker-track b.a { color:var(--accent); }
+  .ticker-track b.y { color:var(--gold); } .ticker-track b.r { color:var(--red); }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+  /* ================= HERO ================= */
+  .hero {
+    position:relative; min-height:100dvh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding: 140px 5vw 70px;
+    background: radial-gradient(ellipse 80% 55% at 50% -5%, rgba(56,189,248,.15), transparent),
+                radial-gradient(ellipse 60% 45% at 85% 100%, rgba(168,85,247,.12), transparent),
+                radial-gradient(ellipse 50% 40% at 10% 90%, rgba(34,197,94,.08), transparent),
+                var(--bg);
+  }
+  #particles { position:absolute; inset:0; z-index:0; }
+  .hero-content { position:relative; z-index:2; max-width: 980px; width:100%; }
+
+  .badge {
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--border); background:var(--card);
+    backdrop-filter: blur(8px);
+    padding:8px 18px; border-radius:999px; font-size:.85rem; color:var(--muted);
+    animation: fadeUp .8s ease both;
+  }
+  .badge b { color: var(--gold); }
+  .live-dot { width:8px; height:8px; border-radius:50%; background:var(--red); animation: pulse 1.4s infinite; }
+
+  h1 {
+    margin:24px 0 16px;
+    font-size: clamp(2.4rem, 7.5vw, 5rem);
+    line-height:1.06; font-weight:900; letter-spacing:-1.5px;
+    animation: fadeUp .8s .12s ease both;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, var(--pitch), var(--accent), var(--accent2));
+    background-size: 200% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation: shine 5s linear infinite;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+
+  .subtitle {
+    max-width: 640px; margin: 0 auto 22px; color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.2rem); line-height:1.65;
+    animation: fadeUp .8s .24s ease both;
+  }
+
+  /* language chips — interactive demo */
+  .chips { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:16px; animation: fadeUp .8s .32s ease both; }
+  .chip {
+    border:1px solid var(--border); background:var(--card); color:var(--text);
+    padding:10px 18px; border-radius:999px; font-size:.88rem; cursor:pointer;
+    transition: transform .2s, background .2s, border-color .2s; min-height:44px;
+  }
+  .chip:hover { transform: translateY(-2px); }
+  .chip.active { background: rgba(56,189,248,.15); border-color: var(--accent); color:var(--accent); }
+
+  /* chat demo box */
+  .chat-demo {
+    max-width: 560px; margin: 0 auto 30px;
+    border:1px solid var(--border); border-radius: 22px;
+    background: rgba(11,18,38,.6); backdrop-filter: blur(14px);
+    padding: 18px; text-align:left;
+    animation: fadeUp .8s .4s ease both;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .bubble { max-width: 85%; padding: 11px 16px; border-radius: 16px; font-size:.93rem; line-height:1.5; margin-bottom:10px; opacity:0; transform:translateY(10px); animation: bubbleIn .45s ease forwards; }
+  .bubble.user { margin-left:auto; background: linear-gradient(90deg, rgba(56,189,248,.25), rgba(168,85,247,.25)); border:1px solid rgba(56,189,248,.35); border-bottom-right-radius:4px; }
+  .bubble.ai { background: var(--card); border:1px solid var(--border); border-bottom-left-radius:4px; }
+  .bubble.ai .tag { font-size:.72rem; color:var(--pitch); font-weight:700; display:block; margin-bottom:3px; }
+  @keyframes bubbleIn { to { opacity:1; transform:none; } }
+  .typing { display:inline-flex; gap:4px; padding:6px 2px; }
+  .typing i { width:6px; height:6px; border-radius:50%; background:var(--muted); animation: bounce 1s infinite; }
+  .typing i:nth-child(2){ animation-delay:.15s } .typing i:nth-child(3){ animation-delay:.3s }
+  @keyframes bounce { 0%,100%{ transform:translateY(0); opacity:.4 } 50%{ transform:translateY(-5px); opacity:1 } }
+
+  .cta-row { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; animation: fadeUp .8s .5s ease both; }
+  .btn {
+    padding: 15px 32px; border-radius: 14px; font-weight:700; font-size:1rem;
+    text-decoration:none; transition: transform .2s, box-shadow .2s; min-height:44px;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary { background: linear-gradient(90deg, var(--pitch), var(--accent)); color:#04101e; }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 40px rgba(34,197,94,.35); }
+  .btn-ghost { border:1px solid var(--border); color:var(--text); background:var(--card); }
+  .btn-ghost:hover { transform: translateY(-3px); background: rgba(255,255,255,.08); }
+
+  .scroll-hint { margin-top:44px; color:var(--muted); font-size:.8rem; animation: floatY 2.2s ease-in-out infinite, fadeUp .8s .7s ease both; }
+  @keyframes floatY { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(8px) } }
+
+  @keyframes fadeUp { from { opacity:0; transform: translateY(28px); } to { opacity:1; transform:none; } }
+
+  /* ================= STATS ================= */
+  .stats {
+    display:grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+    gap:16px; padding: 44px 6vw 10px; max-width:1200px; margin:0 auto;
+  }
+  .stat {
+    border:1px solid var(--border); background:var(--card); border-radius:18px;
+    padding: 24px 16px; text-align:center; transition: transform .25s, border-color .25s;
+  }
+  .stat:hover { transform: translateY(-4px); border-color: rgba(56,189,248,.4); }
+  .stat .num { font-size:2.1rem; font-weight:900; color:var(--accent); }
+  .stat .lbl { color:var(--muted); font-size:.86rem; margin-top:6px; }
+
+  /* ================= SECTIONS ================= */
+  section { padding: 80px 6vw; max-width: 1240px; margin:0 auto; }
+  .section-title { font-size: clamp(1.7rem,4vw,2.6rem); font-weight:900; margin-bottom:10px; text-align:center; letter-spacing:-.5px; }
+  .section-sub { color:var(--muted); text-align:center; max-width:620px; margin:0 auto 46px; line-height:1.6; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+  .card {
+    border:1px solid var(--border); background:var(--card); border-radius:20px;
+    padding:28px 24px; position:relative; overflow:hidden;
+    transition: transform .25s, border-color .25s, background .25s;
+    opacity:0; transform: translateY(30px);
+  }
+  .card.visible { opacity:1; transform:none; transition: opacity .6s ease, transform .6s ease, border-color .25s, background .25s; }
+  .card:hover { transform: translateY(-6px) !important; border-color: rgba(56,189,248,.5); background: rgba(56,189,248,.06); box-shadow: 0 18px 50px rgba(56,189,248,.12); }
+  .card::before {
+    content:''; position:absolute; top:0; left:-100%; width:60%; height:100%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,.06), transparent);
+    transition:left .6s;
+  }
+  .card:hover::before { left:130%; }
+  .card .icon { font-size:2rem; margin-bottom:14px; display:inline-block; transition: transform .3s; }
+  .card:hover .icon { transform: scale(1.2) rotate(-6deg); }
+  .card h3 { margin-bottom:10px; font-size:1.12rem; }
+  .card p { color:var(--muted); font-size:.93rem; line-height:1.6; }
+
+  /* heatmap demo strip */
+  .heat-strip { display:flex; gap:8px; margin-top:16px; }
+  .heat-cell { flex:1; height:10px; border-radius:6px; animation: heat 2.6s ease-in-out infinite; }
+  .heat-cell:nth-child(1){ background:var(--pitch); animation-delay:0s }
+  .heat-cell:nth-child(2){ background:var(--gold); animation-delay:.4s }
+  .heat-cell:nth-child(3){ background:var(--red); animation-delay:.8s }
+  .heat-cell:nth-child(4){ background:var(--gold); animation-delay:1.2s }
+  .heat-cell:nth-child(5){ background:var(--pitch); animation-delay:1.6s }
+  @keyframes heat { 0%,100%{ opacity:.3; transform:scaleY(1) } 50%{ opacity:1; transform:scaleY(1.6) } }
+
+  footer {
+    border-top:1px solid var(--border); padding: 32px 6vw calc(32px + env(safe-area-inset-bottom)); text-align:center;
+    color:var(--muted); font-size:.86rem; line-height:1.9;
+  }
+
+  /* back to top */
+  #toTop {
+    position:fixed; right:20px; bottom:20px; z-index:80;
+    width:48px; height:48px; border-radius:50%; border:1px solid var(--border);
+    background: rgba(11,18,38,.8); backdrop-filter: blur(10px); color:var(--text);
+    font-size:1.2rem; cursor:pointer; opacity:0; pointer-events:none;
+    transition: opacity .3s, transform .2s;
+  }
+  #toTop.show { opacity:1; pointer-events:auto; }
+  #toTop:hover { transform: translateY(-3px); }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 768px) {
+    .burger { display:flex; }
+    .nav-links {
+      position:fixed; top:0; right:0; height:100dvh; width:min(78vw, 320px);
+      flex-direction:column; align-items:flex-start; justify-content:flex-start;
+      gap:8px; padding: 90px 28px 28px;
+      background: rgba(6,9,19,.97); backdrop-filter: blur(20px);
+      border-left:1px solid var(--border);
+      transform: translateX(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+    .nav-links.open { transform: translateX(0); }
+    .nav-links a { font-size:1.05rem; padding:14px 0; width:100%; }
+    .nav-cta { text-align:center; width:100%; margin-top:10px; }
+    .ticker { top:60px; }
+    .hero { padding-top:120px; }
+    .btn { width:100%; justify-content:center; }
+    .cta-row { flex-direction:column; }
+    .chat-demo { padding:14px; }
+  }
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .chips { gap:8px; }
+    .chip { padding:9px 14px; font-size:.82rem; }
+    h1 { letter-spacing:-1px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    .ticker-track { animation:none; }
+    .card { opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="logo"><span class="logo-dot" aria-hidden="true"></span>StadiumPulse&nbsp;<span class="gradient-text">AI</span></div>
+  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#features">Fan Copilot</a>
+    <a href="#ops">Ops Command</a>
+    <a href="#stack">Technology</a>
+    <a class="nav-cta" href="#features">Launch App</a>
+  </div>
+</nav>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>⚽ <b class="g">LIVE</b> MEX 1 – 1 ARG · 67'</span>
+    <span>🚪 Gate B throughput: <b class="a">1,240/hr</b></span>
+    <span>🔥 Concourse C density: <b class="y">78%</b> — AI: open Gate D</span>
+    <span>🌍 Copilot answering in <b class="a">31 languages</b> right now</span>
+    <span>♿ 14 step-free routes active</span>
+    <span>🚇 Next transit: Line 3 in <b class="g">6 min</b></span>
+    <span>🚨 Incidents open: <b class="r">2</b> · avg resolution 4 min</span>
+  </div>
+</div>
+
+<header class="hero">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <div class="badge"><span class="live-dot" aria-hidden="true"></span> Built for <b>&nbsp;FIFA World Cup 2026&nbsp;</b> · 16 Stadiums · 3 Nations</div>
+    <h1>Every fan guided.<br /><span class="gradient-text">Every crowd predicted.</span></h1>
+    <p class="subtitle">
+      A GenAI copilot for matchday — multilingual fan assistance, indoor navigation,
+      and real-time crowd intelligence for organizers. One platform, zero friction.
+    </p>
+
+    <div class="chips" role="group" aria-label="Try a language">
+      <button class="chip active" data-lang="es">🇪🇸 Español</button>
+      <button class="chip" data-lang="pt">🇧🇷 Português</button>
+      <button class="chip" data-lang="ar">🇸🇦 العربية</button>
+      <button class="chip" data-lang="hi">🇮🇳 हिन्दी</button>
+      <button class="chip" data-lang="fr">🇫🇷 Français</button>
+    </div>
+
+    <div class="chat-demo" id="chatDemo" aria-label="Live assistant demo">
+      <!-- bubbles injected by JS -->
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#features">🧭 Open Fan Copilot</a>
+      <a class="btn btn-ghost" href="#ops">📊 Ops Command</a>
+    </div>
+
+    <div class="scroll-hint">↓ scroll to explore</div>
+  </div>
+</header>
+
+<main>
+<div class="stats">
+  <div class="stat"><div class="num" data-count="50">0</div><div class="lbl">Languages</div></div>
+  <div class="stat"><div class="num" data-count="16">0</div><div class="lbl">Stadiums</div></div>
+  <div class="stat"><div class="num" data-count="6">0</div><div class="lbl">Million fans</div></div>
+  <div class="stat"><div class="num" data-count="0">0</div><div class="lbl">Cloud cost</div></div>
+</div>
+
+<section id="features">
+  <h2 class="section-title">Your matchday <span class="gradient-text">copilot</span></h2>
+  <p class="section-sub">Ask anything, in any language — Gemini-powered answers grounded in real venue knowledge.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🌍</div><h3>Multilingual Assistant</h3><p>Auto-detects your language and answers instantly — gates, food, restrooms, first aid — in 50+ languages with RTL support.</p></div>
+    <div class="card"><div class="icon">🧭</div><h3>Indoor Navigation</h3><p>Turn-by-turn guidance between any two points in the stadium, with step-free routes for wheelchair users.</p></div>
+    <div class="card"><div class="icon">🎙️</div><h3>Voice First</h3><p>Speak your question, hear the answer. Hands-free, screen-reader friendly, built for accessibility.</p></div>
+    <div class="card"><div class="icon">📅</div><h3>Plan My Matchday</h3><p>Enter your seat and kickoff time — get a personalized AI timeline: arrival, gate, food, and seat.</p></div>
+  </div>
+</section>
+
+<section id="ops">
+  <h2 class="section-title">Ops <span class="gradient-text">Command</span></h2>
+  <p class="section-sub">Real-time operational intelligence for organizers and venue staff.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🔥</div><h3>Crowd Heatmaps</h3><p>Live zone-density visualization keyed to the match clock — arrival waves, halftime surges, exit flows.</p>
+      <div class="heat-strip" aria-hidden="true"><div class="heat-cell"></div><div class="heat-cell"></div><div class="heat-cell"></div><div class="heat-cell"></div><div class="heat-cell"></div></div>
+    </div>
+    <div class="card"><div class="icon">🤖</div><h3>AI Recommendations</h3><p>Zone breaches capacity? Get actionable calls in seconds: "Open Gate D, redirect concourse B."</p></div>
+    <div class="card"><div class="icon">💬</div><h3>Ask Your Data</h3><p>Natural language over operations: "Which gates will exceed capacity at halftime?" — with reasoning.</p></div>
+    <div class="card"><div class="icon">🚨</div><h3>Incident Summarizer</h3><p>Raw staff reports become prioritized, tagged incident cards your command center can act on.</p></div>
+  </div>
+</section>
+
+<section id="stack">
+  <h2 class="section-title">Built on <span class="gradient-text">Google Cloud</span></h2>
+  <p class="section-sub">Entirely free tier — Gemini API, Cloud Run, Firestore, Firebase Hosting. Total cost: $0.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">✨</div><h3>Gemini 2.0 Flash</h3><p>RAG-grounded answers, translation, and ops reasoning via the Gemini API.</p></div>
+    <div class="card"><div class="icon">☁️</div><h3>Cloud Run</h3><p>Serverless backend orchestrating retrieval, simulation, and streaming responses.</p></div>
+    <div class="card"><div class="icon">🗄️</div><h3>Firestore</h3><p>Stadium knowledge base, incidents, and chat sessions — 1 GiB free.</p></div>
+    <div class="card"><div class="icon">🔥</div><h3>Firebase Hosting</h3><p>Global CDN delivery of fan and ops experiences at zero cost.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>StadiumPulse AI</b> · Smart Stadiums &amp; Tournament Operations · World Cup 2026<br/>
+  Powered by Google Cloud free tier · $0 infrastructure
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- mobile nav ---------- */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open'); burger.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+}));
+
+/* ---------- ticker: duplicate content for seamless loop ---------- */
+const track = document.getElementById('tickerTrack');
+track.innerHTML += track.innerHTML;
+
+/* ---------- particles ---------- */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, parts = [], rafId = null;
+const COLORS = ['rgba(56,189,248,', 'rgba(168,85,247,', 'rgba(34,197,94,', 'rgba(251,191,36,'];
+function resize(){ W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+window.addEventListener('resize', resize); resize();
+const N = Math.min(90, Math.floor(W/14));
+for (let i=0;i<N;i++){
+  parts.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4,
+               r:Math.random()*2+0.7, c:COLORS[i%COLORS.length], a:Math.random()*.5+.2 });
+}
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  for (const p of parts){
+    p.x+=p.vx; p.y+=p.vy;
+    if (p.x<0||p.x>W) p.vx*=-1;
+    if (p.y<0||p.y>H) p.vy*=-1;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fillStyle=p.c+p.a+')'; ctx.fill();
+  }
+  for (let i=0;i<parts.length;i++) for (let j=i+1;j<parts.length;j++){
+    const dx=parts[i].x-parts[j].x, dy=parts[i].y-parts[j].y, d=dx*dx+dy*dy;
+    if (d<9000){ ctx.strokeStyle='rgba(120,150,220,'+(0.10*(1-d/9000))+')';
+      ctx.beginPath(); ctx.moveTo(parts[i].x,parts[i].y); ctx.lineTo(parts[j].x,parts[j].y); ctx.stroke(); }
+  }
+  rafId = requestAnimationFrame(tick);
+}
+function startParts(){ if (!reduced && rafId===null) rafId = requestAnimationFrame(tick); }
+function stopParts(){ if (rafId!==null){ cancelAnimationFrame(rafId); rafId=null; } }
+document.addEventListener('visibilitychange', () => document.hidden ? stopParts() : startParts());
+startParts();
+if (reduced) tick(), stopParts();
+
+/* ---------- interactive chat demo ---------- */
+const DEMOS = {
+  es: [ {u:'¿Dónde está la puerta C?'}, {a:'La Puerta C está a 200 m a tu izquierda, junto al patio de comidas. 🚪 Tiempo estimado: 3 min.'} ],
+  pt: [ {u:'Onde fica o banheiro mais próximo?'}, {a:'O banheiro mais próximo fica no Nível 2, atrás da Seção 114 — 90 m em frente. 🚻'} ],
+  ar: [ {u:'أين غرفة الصلاة؟'}, {a:'غرفة الصلاة في الطابق الثاني بجوار القسم 214. 🕌 المسافة: 150 متراً.'} ],
+  hi: [ {u:'सबसे नज़दीकी फ़ूड कोर्ट कहाँ है?'}, {a:'फ़ूड कोर्ट लेवल 1 पर सेक्शन 108 के पास है — 2 मिनट की दूरी पर। 🍔'} ],
+  fr: [ {u:'Itinéraire accessible vers la section 108 ?'}, {a:'Prenez l\'ascenseur E3 (50 m à droite), niveau 1 — itinéraire sans marches. ♿'} ],
+};
+const chatBox = document.getElementById('chatDemo');
+let demoTimer = null;
+function playDemo(lang){
+  clearTimeout(demoTimer);
+  chatBox.innerHTML = '';
+  const [u, a] = DEMOS[lang];
+  const ub = document.createElement('div');
+  ub.className = 'bubble user'; ub.textContent = u.u;
+  if (lang === 'ar') ub.dir = 'rtl';
+  chatBox.appendChild(ub);
+  const typing = document.createElement('div');
+  typing.className = 'bubble ai'; typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+  demoTimer = setTimeout(() => {
+    chatBox.appendChild(typing);
+    demoTimer = setTimeout(() => {
+      typing.innerHTML = '<span class="tag">✨ StadiumPulse AI</span>' + a.a;
+      if (lang === 'ar') typing.dir = 'rtl';
+    }, reduced ? 50 : 1100);
+  }, reduced ? 50 : 600);
+}
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    playDemo(chip.dataset.lang);
+  });
+});
+playDemo('es');
+/* auto-rotate demo languages until user interacts */
+const order = ['es','pt','ar','hi','fr']; let oi = 0, userTouched = false;
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => userTouched = true));
+setInterval(() => {
+  if (userTouched || document.hidden || reduced) return;
+  oi = (oi+1) % order.length;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.lang === order[oi]));
+  playDemo(order[oi]);
+}, 5200);
+
+/* ---------- scroll reveal (staggered) ---------- */
+const io = new IntersectionObserver(es => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  const card = e.target;
+  const siblings = [...card.parentElement.children];
+  card.style.transitionDelay = (siblings.indexOf(card) % 4) * 0.1 + 's';
+  card.classList.add('visible');
+  io.unobserve(card);
+}), { threshold:.15 });
+document.querySelectorAll('.card').forEach(c => io.observe(c));
+
+/* ---------- counters ---------- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, target = +el.dataset.count; let v = 0;
+  const step = () => {
+    v += Math.max(1, Math.ceil(target/40));
+    if (v >= target) el.textContent = target === 0 ? '$0' : target + '+';
+    else { el.textContent = v; requestAnimationFrame(step); }
+  };
+  step();
+}), { threshold:.6 });
+document.querySelectorAll('.num').forEach(n => cio.observe(n));
+
+/* ---------- back to top ---------- */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > innerHeight), {passive:true});
+toTop.addEventListener('click', () => window.scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'}));
+</script>
+</body>
+</html>
