@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+google-genai
+numpy
+sse-starlette
+python-dotenv

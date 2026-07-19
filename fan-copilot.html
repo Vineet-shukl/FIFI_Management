@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fan Copilot — StadiumPulse AI</title>
+<meta name="description" content="Your multilingual AI stadium assistant for FIFA World Cup 2026. Ask about gates, food, navigation, and more." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/shared.css" />
+<style>
+  body { font-family: 'Inter', var(--font-main); }
+
+  /* ===== Layout ===== */
+  .copilot-app {
+    display: flex; flex-direction: column;
+    height: 100dvh; max-height: 100dvh;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(34,197,94,0.08), transparent),
+      radial-gradient(ellipse 50% 50% at 100% 100%, rgba(168,85,247,0.06), transparent),
+      var(--bg);
+  }
+
+  /* ===== Top Bar ===== */
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; gap: 12px;
+    background: var(--glass-heavy);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 10; flex-shrink: 0;
+  }
+  .top-bar .logo {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 0.95rem; color: var(--text); text-decoration: none;
+  }
+  .top-bar .logo-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--pitch);
+    animation: pulse 2s infinite;
+  }
+  .top-bar-actions { display: flex; align-items: center; gap: 10px; }
+  .lang-select {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    color: var(--text); border-radius: var(--radius-full);
+    padding: 7px 14px; font-size: 0.82rem; font-family: inherit; cursor: pointer;
+  }
+  .lang-select:focus { border-color: var(--accent); outline: none; }
+  .back-link {
+    color: var(--muted); text-decoration: none; font-size: 0.82rem;
+    padding: 7px 14px; border: 1px solid var(--border); border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+  }
+  .back-link:hover { color: var(--text); border-color: var(--border-accent); }
+
+  /* ===== Welcome Screen ===== */
+  .welcome-screen {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 40px 24px; text-align: center; gap: 24px;
+  }
+  .welcome-screen.hidden { display: none; }
+  .welcome-icon { font-size: 3.5rem; animation: floatY 3s ease-in-out infinite; }
+  @keyframes floatY { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-10px) } }
+  .welcome-title { font-size: 1.5rem; font-weight: 800; }
+  .welcome-sub { color: var(--muted); max-width: 420px; font-size: 0.92rem; line-height: 1.6; }
+  .quick-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    max-width: 520px;
+  }
+  .quick-btn {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); padding: 10px 18px; border-radius: var(--radius-full);
+    font-size: 0.85rem; font-family: inherit; cursor: pointer;
+    transition: all var(--transition-fast); white-space: nowrap;
+  }
+  .quick-btn:hover {
+    transform: translateY(-2px); border-color: var(--border-accent);
+    background: rgba(56,189,248,0.08);
+  }
+
+  /* ===== Chat Messages ===== */
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 20px;
+    display: none; flex-direction: column; gap: 14px;
+    scroll-behavior: smooth;
+  }
+  .chat-messages.active { display: flex; }
+  .chat-messages::-webkit-scrollbar { width: 5px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+
+  .msg { max-width: 85%; animation: bubbleIn 0.3s ease forwards; opacity: 0; transform: translateY(8px); }
+  .msg-user {
+    margin-left: auto;
+    background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(168,85,247,0.18));
+    border: 1px solid rgba(56,189,248,0.25);
+    padding: 12px 16px; border-radius: 18px 18px 4px 18px;
+    font-size: 0.93rem; line-height: 1.5;
+  }
+  .msg-ai {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    padding: 14px 18px; border-radius: 18px 18px 18px 4px;
+    font-size: 0.93rem; line-height: 1.6;
+  }
+  .msg-ai .ai-label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; color: var(--pitch); font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .msg-ai .ai-label .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--pitch);
+  }
+  .msg-ai p { margin: 6px 0; }
+  .msg-ai strong { color: var(--accent); }
+
+  .typing-indicator {
+    display: none; align-items: center; gap: 6px;
+    padding: 12px 18px; max-width: 100px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 18px 18px 18px 4px;
+  }
+  .typing-indicator.active { display: flex; }
+  .typing-indicator i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--muted); animation: dotBounce 1s infinite; font-style: normal;
+  }
+  .typing-indicator i:nth-child(2) { animation-delay: 0.15s; }
+  .typing-indicator i:nth-child(3) { animation-delay: 0.3s; }
+
+  /* ===== Input Bar ===== */
+  .input-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 16px;
+    background: var(--glass-heavy);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .input-bar input {
+    flex: 1; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border); border-radius: var(--radius-full);
+    color: var(--text); padding: 13px 20px;
+    font-family: inherit; font-size: 0.95rem;
+    transition: border-color var(--transition-fast);
+  }
+  .input-bar input:focus { border-color: var(--accent); outline: none; }
+  .input-bar input::placeholder { color: var(--muted); }
+
+  .mic-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition-fast); flex-shrink: 0;
+  }
+  .mic-btn:hover { border-color: var(--border-accent); }
+  .mic-btn.recording {
+    background: rgba(248,113,113,0.2); border-color: var(--red);
+    color: var(--red); animation: micPulse 1.5s infinite;
+  }
+  @keyframes micPulse {
+    0% { box-shadow: 0 0 0 0 rgba(248,113,113,0.4); }
+    70% { box-shadow: 0 0 0 14px rgba(248,113,113,0); }
+    100% { box-shadow: 0 0 0 0 rgba(248,113,113,0); }
+  }
+
+  .send-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pitch), var(--accent));
+    border: none; color: #04101e; font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition-fast); flex-shrink: 0;
+    font-weight: bold;
+  }
+  .send-btn:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(34,197,94,0.3); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* ===== TTS Toggle ===== */
+  .tts-toggle {
+    position: fixed; bottom: 86px; right: 20px; z-index: 20;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition-fast);
+  }
+  .tts-toggle.active { color: var(--accent); border-color: var(--accent); background: rgba(56,189,248,0.1); }
+
+  /* ===== Matchday Drawer ===== */
+  .drawer-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 50;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; right: 0; top: 0; bottom: 0;
+    width: min(90vw, 420px); z-index: 51;
+    background: var(--bg2);
+    border-left: 1px solid var(--border);
+    transform: translateX(100%);
+    transition: transform var(--transition-med);
+    display: flex; flex-direction: column;
+    padding: 24px;
+  }
+  .drawer-overlay.open .drawer { transform: translateX(0); }
+  .drawer h3 { margin-bottom: 20px; }
+  .drawer label {
+    display: block; color: var(--muted); font-size: 0.85rem;
+    margin-bottom: 6px; margin-top: 16px;
+  }
+  .drawer .input { margin-bottom: 4px; }
+  .drawer .btn { margin-top: 20px; width: 100%; }
+  .drawer-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.4rem; cursor: pointer;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 480px) {
+    .msg { max-width: 92%; }
+    .quick-btn { font-size: 0.8rem; padding: 9px 14px; }
+    .welcome-title { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="copilot-app" id="app">
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <a href="index.html" class="logo">
+      <span class="logo-dot" aria-hidden="true"></span>
+      StadiumPulse&nbsp;<span class="gradient-text">AI</span>
+    </a>
+    <div class="top-bar-actions">
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="auto">🌍 Auto-detect</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="zh">🇨🇳 中文</option>
+      </select>
+      <button class="back-link" onclick="openDrawer()" aria-label="Plan matchday" title="Plan My Matchday">📅 Plan</button>
+      <a href="ops-command.html" class="back-link hide-mobile">📊 Ops</a>
+    </div>
+  </div>
+
+  <!-- Welcome Screen -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-icon">⚽</div>
+    <h1 class="welcome-title">Welcome to <span class="gradient-text">MetLife Stadium</span></h1>
+    <p class="welcome-sub">
+      I'm your AI matchday assistant. Ask me anything about the stadium — directions, food, accessibility, or plan your entire matchday!
+    </p>
+    <div class="quick-actions" role="group" aria-label="Quick questions">
+      <button class="quick-btn" data-q="Where is Gate C?">🚪 Find a Gate</button>
+      <button class="quick-btn" data-q="Where is the nearest food court?">🍔 Food Courts</button>
+      <button class="quick-btn" data-q="Where is the nearest restroom?">🚻 Restrooms</button>
+      <button class="quick-btn" data-q="Where is the prayer room?">🕌 Prayer Room</button>
+      <button class="quick-btn" data-q="What are the wheelchair accessible routes?">♿ Accessible Routes</button>
+      <button class="quick-btn" data-q="Where is first aid?">🏥 First Aid</button>
+      <button class="quick-btn" data-q="What items are prohibited?">🚫 Bag Policy</button>
+      <button class="quick-btn" data-q="How do I get to the stadium by train?">🚇 Transit</button>
+    </div>
+  </div>
+
+  <!-- Chat Messages -->
+  <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Chat messages">
+    <!-- Messages injected by JS -->
+  </div>
+
+  <div class="typing-indicator" id="typingIndicator">
+    <i></i><i></i><i></i>
+  </div>
+
+  <!-- TTS Toggle -->
+  <button class="tts-toggle" id="ttsToggle" aria-label="Toggle voice responses" title="Toggle voice responses">🔇</button>
+
+  <!-- Input Bar -->
+  <div class="input-bar">
+    <button class="mic-btn" id="micBtn" aria-label="Voice input" title="Speak your question">🎤</button>
+    <input type="text" id="chatInput" placeholder="Ask about the stadium..." autocomplete="off" aria-label="Message input" />
+    <button class="send-btn" id="sendBtn" aria-label="Send message" title="Send">➤</button>
+  </div>
+</div>
+
+<!-- Matchday Planner Drawer -->
+<div class="drawer-overlay" id="drawerOverlay">
+  <div class="drawer" role="dialog" aria-label="Plan My Matchday">
+    <button class="drawer-close" id="drawerClose" aria-label="Close">&times;</button>
+    <h3>📅 Plan My <span class="gradient-text">Matchday</span></h3>
+    <p style="color:var(--muted); font-size:0.88rem; line-height:1.5;">
+      Enter your seat and kickoff time to get a personalized AI-generated timeline.
+    </p>
+    <label for="seatInput">Your Seat (e.g., Section 120, Seat 14)</label>
+    <input class="input" type="text" id="seatInput" placeholder="Section 120, Seat 14" />
+    <label for="kickoffInput">Kickoff Time</label>
+    <input class="input" type="text" id="kickoffInput" placeholder="8:00 PM" />
+    <button class="btn btn-primary" id="generatePlanBtn">✨ Generate My Plan</button>
+  </div>
+</div>
+
+<script src="js/fan-copilot.js"></script>
+</body>
+</html>
